@@ -49,7 +49,7 @@ First, add a NetTango Web procedure block with this code:
 to turtle-actions
 ```
 
-<img alt="Turtle actions procedure block setup" src="https://raw.githubusercontent.com/wiki/NetLogo/nt-models/images/NetTango-Web-agent-cognition-procedure-1.png" style="max-width: 800px;">
+![Turtle actions procedure block setup](images/NetTango-Web-agent-cognition-procedure-1.png)
 
 Then make sure the NetLogo code uses `turtle-actions` like this:
 
@@ -60,11 +60,11 @@ to go
 end
 ```
 
-<img alt="Turtle actions procedure code setup" src="https://raw.githubusercontent.com/wiki/NetLogo/nt-models/images/NetTango-Web-agent-cognition-procedure-2.png" style="max-width: 800px;">
+![Turtle actions procedure block setup](images/NetTango-Web-agent-cognition-procedure-2.png)
 
 And now each turtle will take the actions defined by the NetTango Web blocks on each tick.
 
-<img alt="Turtle actions bock usage" src="https://raw.githubusercontent.com/wiki/NetLogo/nt-models/images/NetTango-Web-agent-cognition-procedure-3.png" style="max-width: 800px;">
+![Turtle actions procedure block setup](images/NetTango-Web-agent-cognition-procedure-3.png)
 
 ## Button to Procedure Style
 
