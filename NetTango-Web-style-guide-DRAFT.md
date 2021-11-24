@@ -37,11 +37,15 @@ Here are some guidelines on adding NetLogo code to NetTango Web blocks:
 
 As described in [the NetTango Web documentation](https://github.com/NetLogo/Galapagos/wiki/NetTango-Builder) and [in-depth tutorial](https://ccl.northwestern.edu/nettangoweb/tutorial/), the way NetLogo models integrate with NetTango is through procedures.  A NetTango Web block will defined a procedure, and then the NetLogo model will use that procedure in some way in its predefined code.
 
-One problem that's been seen with NetTango Web projects is that users have trouble seeing "where" the program chains they make get used in the NetLogo model.  While it's early in NetTango Web's existence, two common styles have emerged to handle this problem, "agent-cognition" style and "button to procedure" style.  Even if neither of those styles are used, care must be taken to ensure users of the project have a way to understand where or when their code will be executed by the NetLogo model.
+If any extra code is added to the NetLogo model to enable the NetTango Web block functionality that doesn't have a use on its own, it should be thoroughly documented with code comments to make its purpose clear.
 
-## Agent Cognition Style
+One thing that should be avoided is trying to recreate each NetLogo primitive as a block.  Some blocks make sense "stand-alone", like `forward`, but using a NetTango Web project should not require a user to drag each raw NetLogo primitive into place.
 
-In this style, each type of agent gets a single procedure defined in NetTango Web, and NetLogo calls that procedure during its `go` for each of those agents.  In this way the procedure block should clearly specify the "thinking" of the agent, and it is hopefully clear to the users that the agent takes these actions on each of its "turns".
+One problem that's been seen with NetTango Web projects is that users have trouble seeing "where" the program chains they make get used in the NetLogo model.  While it's early in NetTango Web's existence, two common styles have emerged to handle this problem, "agent oriented" style and "button to procedure" style.  Even if neither of those styles are used, care must be taken to ensure users of the project have a way to understand where or when their code will be executed by the NetLogo model.
+
+## Agent Oriented Style
+
+In this style, each type of agent gets a single procedure defined in NetTango Web, and NetLogo calls that procedure during its `go` for each of those agents.  In this way the procedure block should clearly specify the "thinking" or "acting" of the agent, and it is hopefully clear to the users that the agent takes these actions on each of its "turns".
 
 First, add a NetTango Web procedure block with this code:
 
@@ -130,11 +134,15 @@ Many NetTango Web projects are meant to simplify the presentation of a model ide
 - The Info Tab should not be hidden unless necessary, such as when the project will only be used in a situation where it's introduced by an instructor.
 - The 'Powered by NetLogo' link should generally not be hidden as we want to make sure users know what the underlying platform they are using is based on.  Exceptions might be in an environment where you really don't want users to be able to click away to an external webpage for any reason.
 
-# Block Styles
+# Block Styles and Naming
 
 NetTango Web styles blocks by category - procedure blocks, control blocks that contain clauses (like `ifelse` and `ask`), and command blocks.  This default setup is fine, but it's also possible to differentiate blocks by breed, giving different colors to blocks that can only be used by certain breeds, or in any other way that would be meaningful for a project and model.
 
+If there isn't a clearly defined reason to change the default colors, they should be left in place for consistency among projects in the library.
+
 Be aware of differences in how people see colors when designing your block schemes.  Consider how your blocks might look to colorblind people as well as people who have trouble reading text on low-contrast backgrounds.  See [the NetLogo style guide color blindness awareness section](https://github.com/NetLogo/models/wiki/The-INTERFACE-Tab#color-blindness-awareness) for more information.
+
+Whatever names are used for blocks and their attributes, take care to keep them short to conserve screen space.  Also naming should internally consistent - if the model uses lower case for names, it should be used everywhere.
 
 # Blank Blocks versus Premade Programs
 
